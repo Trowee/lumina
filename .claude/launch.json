@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lumina-ui",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [".claude/serve_ui.py", "5178", "ui"],
+      "port": 5178
+    }
+  ]
+}

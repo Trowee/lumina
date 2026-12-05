@@ -1,0 +1,79 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lumina",
+  "version": "1.0.0",
+  "identifier": "app.lumina.cleaner",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Lumina",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 1020,
+        "minHeight": 660,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "shadow": true,
+        "visible": false,
+        "resizable": true,
+        "windowEffects": {
+          "effects": [
+            "acrylic"
+          ]
+        }
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Trowee",
+    "copyright": "© 2026 Trowee. Free for non-commercial use — see LICENSE.",
+    "category": "Utility",
+    "shortDescription": "Ultra-fast Windows storage cleaner",
+    "longDescription": "Lumina analyzes your drives at full speed or quietly in the background, finds what takes the most space and safely cleans junk files.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "displayLanguageSelector": false,
+        "startMenuFolder": "Lumina"
+      }
+    },
+    "homepage": "https://github.com/Trowee/lumina",
+    "createUpdaterArtifacts": true,
+    "license": "LicenseRef-Lumina-NC",
+    "licenseFile": "../LICENSE"
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU3NDEzRDFBOTk0NDNDQTgKUldTb1BFU1pHajFCNXpUTGdGWUtLYUpKMGZPR2FDYld6MGZJK0pRdGxwLzhRTTgya0kvVUFTdEoK",
+      "endpoints": [
+        "https://github.com/Trowee/lumina/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

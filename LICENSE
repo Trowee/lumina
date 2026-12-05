@@ -1,0 +1,49 @@
+Lumina Non-Commercial License
+Version 1.0
+
+Copyright (c) 2026 Trowee (https://github.com/Trowee)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to use,
+copy, modify, merge and distribute the Software and modified versions of it,
+subject to the following conditions:
+
+1. NON-COMMERCIAL ONLY. The Software, and any modified or derived version of
+   it, may not be sold, resold, rented, sublicensed for a fee, or offered as
+   part of any paid product, paid service, paid subscription, paywall,
+   "premium" tier, or bundle. You may not charge any fee for downloading,
+   installing, activating or using the Software or a derived work. Placing
+   ads or donation requests inside the Software in a way that gates features
+   counts as charging for it.
+
+2. ATTRIBUTION REQUIRED. Every copy and every derived work must keep this
+   license and the copyright notice above, and must visibly credit the
+   original author, for example:
+
+       "Based on Lumina by Trowee — https://github.com/Trowee/lumina"
+
+   For software with a user interface, this credit must also appear in an
+   "About" screen, README, or equivalent place visible to end users.
+
+3. SAME TERMS. Modified or derived versions must be distributed under this
+   same license (or one that keeps conditions 1 and 2) and must state clearly
+   that they were changed from the original.
+
+4. NO ENDORSEMENT. The name "Lumina" and the author's name may not be used to
+   promote a derived work without prior written permission, other than for
+   the attribution required by condition 2.
+
+Commercial licensing: if you want to use the Software in a way this license
+does not allow, contact the author through GitHub.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. THE SOFTWARE DELETES
+FILES AT THE USER'S REQUEST; THE USER IS RESPONSIBLE FOR REVIEWING WHAT IS
+DELETED. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DATA LOSS, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Note: because it forbids commercial use, this is a "source-available"
+license, not an OSI-approved open-source license.

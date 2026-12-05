@@ -1,0 +1,11 @@
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+dist/
+*.log
+
+# secrets — the updater signing key must never be committed
+*.key
+*.key.pub.bak
+.env
+.claude/settings.local.json
