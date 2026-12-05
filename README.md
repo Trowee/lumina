@@ -1,6 +1,8 @@
 <div align="center">
 
-# ✦ Lumina
+<img src="src-tauri/icons/icon.png" width="128" alt="Lumina logo" />
+
+# Lumina
 
 **Ultra-fast, beautiful storage cleaner for Windows.**
 Find what eats your disk, clean junk safely, and let it tidy up overnight — with a CPU limit so you never notice it running.

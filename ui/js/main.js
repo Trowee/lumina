@@ -44,7 +44,7 @@ function renderShell() {
           <button class="tl-min" data-win="minimize"><svg viewBox="0 0 10 10"><path d="M2 5h6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
           <button class="tl-max" data-win="maximize"><svg viewBox="0 0 10 10"><path d="M3 7V3h4M7 3v4H3" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linejoin="round"/></svg></button>
         </div>
-        <div class="brand" data-tauri-drag-region><div class="brand-logo">${icon('sparkle', 16)}</div><span class="brand-name" data-tauri-drag-region>Lumina</span></div>
+        <div class="brand" data-tauri-drag-region><img class="brand-logo" src="img/logo.svg" alt="" draggable="false" data-tauri-drag-region><span class="brand-name" data-tauri-drag-region>Lumina</span></div>
       </div>
       <nav class="nav">
         ${NAV.filter((n) => !n.advanced || adv).map((n) => n.sep ? '<div class="nav-label"></div>' :
@@ -190,7 +190,7 @@ async function onboarding() {
   let mode = 'easy';
   let lang = store.settings.language;
   const html = `<div class="onboard">
-      <div class="ob-logo">${icon('sparkle', 42)}</div>
+      <img class="ob-logo" src="img/logo.svg" alt="Lumina" draggable="false">
       <h2 class="modal-title" style="font-size:24px">${esc(t('onboard.welcome'))}</h2>
       <p class="muted" style="margin:0 auto;max-width:380px">${esc(t('onboard.body'))}</p>
       <div class="ob-modes">
