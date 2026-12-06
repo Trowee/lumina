@@ -44,7 +44,7 @@ Rust · Tauri 2 · ~3 MB installer · No admin rights needed to install
 
 ## Install
 
-1. Download `Lumina_x.y.z_x64-setup.exe` from the [latest release](https://github.com/Trowee/lumina/releases/latest).
+1. Download `Lumina-Installer-x.y.z.exe` from the [latest release](https://github.com/Trowee/lumina/releases/latest).
 2. Run it. Lumina installs for your user (`%LOCALAPPDATA%\Programs\Lumina`) and adds a Start-menu shortcut. No admin prompt is needed.
 3. Some cleanups (Windows Update cache, system temp, DISM) need admin rights. Use **Run as admin** inside the app when you want those.
 

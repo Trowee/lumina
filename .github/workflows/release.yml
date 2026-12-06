@@ -15,9 +15,9 @@ jobs:
   release:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -30,7 +30,7 @@ jobs:
 
       - run: npm ci
 
-      - uses: tauri-apps/tauri-action@v0
+      - uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
@@ -39,9 +39,11 @@ jobs:
           tagName: ${{ github.ref_name }}
           releaseName: Lumina ${{ github.ref_name }}
           releaseBody: |
-            Download **Lumina_x.y.z_x64-setup.exe** below and run it — no admin rights needed.
+            Download **Lumina-Installer-x.y.z.exe** below and run it — no admin rights needed.
             Already installed? Lumina updates itself: open it and click **Update**.
           releaseDraft: false
           prerelease: false
-          includeUpdaterJson: true
+          uploadUpdaterJson: true
+          # "Lumina-Installer-1.1.0.exe" instead of Tauri's "Lumina_1.1.0_x64-setup.exe"
+          releaseAssetNamePattern: '[name]-Installer-[version][ext]'
           args: --bundles nsis

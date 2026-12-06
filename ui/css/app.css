@@ -68,14 +68,13 @@ a { color: var(--accent); }
 /* ---------------------------------------------------------------- backdrop */
 .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--base); transition: background .4s; }
 body.material-none .backdrop { background: var(--base-solid); }
-.blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: var(--blob-op); will-change: transform; }
-.blob.b1 { left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, transparent), transparent); animation: drift1 36s ease-in-out infinite alternate; }
-.blob.b2 { right: -28vmax; top: -10vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-2) 60%, transparent), transparent); animation: drift2 44s ease-in-out infinite alternate; }
-.blob.b3 { left: 10vmax; bottom: -42vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-3) 50%, transparent), transparent); animation: drift3 50s ease-in-out infinite alternate; }
-@keyframes drift1 { to { transform: translate(14vmax, 10vmax) scale(1.08); } }
-@keyframes drift2 { to { transform: translate(-12vmax, 14vmax) scale(.92); } }
-@keyframes drift3 { to { transform: translate(10vmax, -8vmax) scale(1.1); } }
-.noise { position: absolute; inset: 0; opacity: .035; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+/* Static on purpose: animating these forced every backdrop-filter panel to re-blur each frame,
+   which flickers in the transparent WebView2 window. */
+.blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: var(--blob-op); pointer-events: none; }
+.blob.b1 { left: -22vmax; top: -30vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 70%, transparent), transparent); }
+.blob.b2 { right: -28vmax; top: -10vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-2) 60%, transparent), transparent); }
+.blob.b3 { left: 10vmax; bottom: -42vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-3) 50%, transparent), transparent); }
+.noise { position: absolute; inset: 0; opacity: .025; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
 /* ---------------------------------------------------------------- glass */
 .glass {
@@ -493,7 +492,14 @@ body:not(.focused) .traffic button { background: var(--fill); }
   .g4 { grid-template-columns: repeat(2, 1fr); }
 }
 
-.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important;
+  transition-duration: .001s !important; scroll-behavior: auto !important;
+}
+/* progress indicators keep moving (slowly) so a running task never looks frozen */
+.reduce-motion .spinner-ring svg { animation-duration: 2.4s !important; animation-iteration-count: infinite !important; }
+.reduce-motion .bar.indet > i { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+.reduce-motion .nav-item .pulse, .reduce-motion .dot.busy { animation: none !important; }
 
 /* ---------------------------------------------------------------- delete-safety (Large Files) */
 .lvl-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
