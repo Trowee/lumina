@@ -1,7 +1,7 @@
 {
   "name": "lumina-cleaner",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lumina — ultra-fast Windows storage cleaner",
   "scripts": {
     "tauri": "tauri",
