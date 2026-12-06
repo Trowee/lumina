@@ -12,10 +12,10 @@ function greeting() {
 }
 
 function grade(score) {
-  if (score >= 85) return ['excellent', 'var(--c-green)', 'var(--c-mint)'];
-  if (score >= 65) return ['good', 'var(--accent-3)', 'var(--accent)'];
-  if (score >= 40) return ['fair', 'var(--c-yellow)', 'var(--c-orange)'];
-  return ['poor', 'var(--c-orange)', 'var(--c-red)'];
+  if (score >= 85) return ['excellent', 'var(--c-green)', 'var(--c-green)'];
+  if (score >= 65) return ['good', 'var(--accent)', 'var(--accent)'];
+  if (score >= 40) return ['fair', 'var(--c-orange)', 'var(--c-orange)'];
+  return ['poor', 'var(--c-red)', 'var(--c-red)'];
 }
 
 const KIND_IC = { clean: ['sparkle', 'var(--c-green)', 'var(--c-mint)'], scan: ['lens', 'var(--accent-3)', 'var(--accent)'], delete: ['trash', 'var(--c-orange)', 'var(--c-pink)'], dupes: ['dupes', 'var(--c-purple)', 'var(--c-indigo)'] };
@@ -56,7 +56,7 @@ export function mount(root) {
         <div class="card-head"><div class="icon-tile sm" style="--t1:var(--c-cyan);--t2:var(--c-blue)">${icon('drive', 16)}</div>
           <div class="grow"><h3 class="card-title">${esc(t('overview.systemDrive'))}</h3><div class="card-sub" style="margin:0">${esc(sys ? `${sys.label || 'Local Disk'} (${sys.root.replace('\\', '')})` : '')}</div></div></div>
         <div class="row" style="gap:18px">
-          <div class="ring-wrap" id="drive-ring">${ring({ value: sys ? 1 - sys.free / sys.total : 0, size: 112, stroke: 13, colors: sys && sys.free / sys.total < 0.1 ? ['var(--c-orange)', 'var(--c-red)'] : ['var(--c-cyan)', 'var(--c-blue)'] })}
+          <div class="ring-wrap" id="drive-ring">${ring({ value: sys ? 1 - sys.free / sys.total : 0, size: 112, stroke: 13, colors: [sys && sys.free / sys.total < 0.1 ? 'var(--c-orange)' : 'var(--accent)'] })}
             <div class="ring-center"><div><div class="num" style="font-size:22px;font-weight:700;letter-spacing:-.03em">${sys ? fmtPct(1 - sys.free / sys.total) : '–'}</div><div class="ring-label">${esc(t('common.used'))}</div></div></div>
           </div>
           <div class="grow">
@@ -165,8 +165,7 @@ export function mount(root) {
       const [g, c1, c2] = grade(h.score);
       const ringEl = root.querySelector('#health-ring');
       if (!ringEl) return;
-      ringEl.querySelectorAll('stop')[0]?.setAttribute('stop-color', c1);
-      ringEl.querySelectorAll('stop')[1]?.setAttribute('stop-color', c2);
+      ringEl.querySelector('.ring-arc')?.setAttribute('stroke', c2);
       setRing(ringEl, h.score / 100);
       animateValue(root.querySelector('#health-score'), h.score, (x) => fmtNum(x), 1200);
       root.querySelector('#health-grade').textContent = t('overview.grade.' + g);

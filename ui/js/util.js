@@ -201,9 +201,11 @@ export function safetyBadge(s) {
 }
 
 export function kindColor(kind) {
-  return {
+  // Muted toward gray so data colors read as information, not decoration.
+  const c = {
     video: 'var(--c-pink)', image: 'var(--c-orange)', audio: 'var(--c-red)', document: 'var(--c-blue)', archive: 'var(--c-brown)',
     diskimage: 'var(--c-indigo)', installer: 'var(--c-teal)', app: 'var(--c-purple)', dev: 'var(--c-mint)', game: 'var(--c-green)',
     temp: 'var(--c-yellow)', other: 'var(--c-gray)',
   }[kind] || 'var(--c-gray)';
+  return `color-mix(in oklab, ${c} 72%, var(--c-gray))`;
 }

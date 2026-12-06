@@ -33,7 +33,7 @@ export function mount(root) {
           <p class="faint" style="font-size:12.5px;margin:12px 0 0" id="cpu-hint">${esc(t('auto.cpuLimitHint', { pct: p.cpuLimit }))}</p>
         </div>
         <div class="ring-wrap" style="width:170px;height:170px;position:relative;display:grid;place-items:center">
-          <div id="live-ring" style="position:absolute;inset:0">${ring({ value: 0, size: 170, stroke: 14, colors: ['var(--c-green)', 'var(--c-teal)'] })}</div>
+          <div id="live-ring" style="position:absolute;inset:0">${ring({ value: 0, size: 170, stroke: 14, colors: ['var(--accent)'] })}</div>
           <div style="text-align:center;position:relative">
             <div class="faint" style="font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.06em">${icon('gauge', 12)} ${esc(t('auto.live'))}</div>
             <div class="num" style="font-size:30px;font-weight:750;letter-spacing:-.03em" id="live-cpu">0%</div>

@@ -153,7 +153,7 @@ export function mount(root) {
       const keepers = g.files.filter((f) => !del.has(f.path)).length;
       return `<div class="dupe-group glass" data-g="${gi}">
         <div class="dg-head">
-          <div class="kind-dot" style="background:${kindColor(kind)};width:30px;height:30px;border-radius:9px">${icon(KIND_ICON[kind], 15)}</div>
+          <div class="kind-dot kl-ic" style="--kc:${kindColor(kind)};width:30px;height:30px;border-radius:9px">${icon(KIND_ICON[kind], 15)}</div>
           <div class="grow" style="min-width:0"><div class="ellipsis" style="font-weight:650">${esc(basename(g.files[0].path))}</div>
             <div class="faint" style="font-size:12px">${esc(t('dupes.copies', { n: g.files.length }))} · ${fmtBytes(g.size)} · <span title="BLAKE3">${esc(g.hash.slice(0, 12))}</span></div></div>
           <span class="badge badge-moderate">${fmtBytes(g.wasted)} ${esc(t('dupes.wasted'))}</span>

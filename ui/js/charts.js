@@ -2,16 +2,15 @@ import { esc, fmtBytes, fmtPct, reduceMotion } from './util.js';
 
 let gid = 0;
 
-/** Animated gradient ring (Apple Activity style). value: 0..1 */
-export function ring({ value = 0, size = 160, stroke = 16, colors = ['var(--accent-3)', 'var(--accent)'], track = true }) {
-  const id = `rg${++gid}`;
+/** Animated progress ring. value: 0..1 */
+export function ring({ value = 0, size = 160, stroke = 16, colors = ['var(--accent)'], track = true }) {
+  const color = colors[colors.length - 1];
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const off = c * (1 - Math.max(0, Math.min(1, value)));
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>
     ${track ? `<circle class="ring-track" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke-width="${stroke}"/>` : ''}
-    <circle class="ring-arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${stroke}" stroke-linecap="round"
+    <circle class="ring-arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round"
       stroke-dasharray="${c}" stroke-dashoffset="${c}" data-off="${off}" transform="rotate(-90 ${size / 2} ${size / 2})"/>
   </svg>`;
 }
@@ -32,13 +31,11 @@ export function setRing(el, value) {
 
 /** Indeterminate spinner ring for running scans. */
 export function spinnerRing(size = 260, stroke = 14) {
-  const id = `sp${++gid}`;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   return `<svg viewBox="0 0 ${size} ${size}">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent-3)" stop-opacity="0"/><stop offset=".6" stop-color="var(--accent-3)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--fill-2)" stroke-width="${stroke}"/>
-    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c * 0.42} ${c}"/>
+    <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--accent)" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c * 0.3} ${c}"/>
   </svg>`;
 }
 
@@ -148,7 +145,7 @@ export class Sunburst {
     }
     const lvl = seg.level - 1;
     const light = dark ? l - 4 + lvl * 7 + boost : l + lvl * 8 + boost;
-    const sat = Math.max(30, s - lvl * 10);
+    const sat = Math.max(22, s * 0.62 - lvl * 8);
     return `hsla(${h}, ${sat}%, ${Math.min(86, light)}%, ${alpha})`;
   }
 

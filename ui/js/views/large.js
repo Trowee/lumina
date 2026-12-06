@@ -165,7 +165,7 @@ export function mount(root, params) {
         const on = sel.has(f.path);
         return `<div class="t-row big ${on ? 'sel' : ''} lvl-${s.level}" data-n="${n}">
           <input type="checkbox" class="check" ${on ? 'checked' : ''} ${locked ? 'disabled' : ''}>
-          <div class="kind-dot" style="background:${kindColor(kind)}">${icon(KIND_ICON[kind], 17)}</div>
+          <div class="kind-dot kl-ic" style="--kc:${kindColor(kind)};width:34px;height:34px;border-radius:10px">${icon(KIND_ICON[kind], 17)}</div>
           <div style="min-width:0">
             <div class="row" style="gap:8px;min-width:0"><span class="ellipsis" style="font-weight:600">${esc(basename(f.path))}</span>
               <span class="badge ${look.badge}" style="flex:none">${icon(look.ic, 11)} ${esc(t('del.short.' + s.level))}</span></div>

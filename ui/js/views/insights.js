@@ -42,7 +42,7 @@ export function insightHtml(i, n) {
   const label = i.action ? tn(key, 2, p) : '';
   const locked = i.admin && !store.system.admin;
   return `<div class="insight glass" data-n="${n}">
-    <div class="icon-tile" style="--t1:${c1};--t2:${c2}">${icon(ic, 18)}</div>
+    <div class="icon-tile tint" style="--t2:${c1}">${icon(ic, 18)}</div>
     <div style="min-width:0"><div class="in-title">${esc(tn(key, 0, p))}</div><div class="in-body">${esc(tn(key, 1, p))}</div></div>
     ${label ? `<button class="btn ${i.severity === 'warn' ? 'btn-primary' : 'btn-secondary'} btn-sm" data-act="${n}">${locked ? icon('shield', 14) : ''}${esc(label)}</button>` : '<span></span>'}
   </div>`;
@@ -134,7 +134,7 @@ export function mount(root) {
         <button class="btn btn-secondary btn-sm" id="rescan">${icon('refresh', 14)}${esc(t('common.rescan'))}</button></div>
       <div class="kind-bar">${kinds.map((k) => `<i style="flex-grow:${k.bytes / total};background:${kindColor(k.kind)}" title="${esc(t('kinds.' + k.kind))} · ${fmtBytes(k.bytes)}"></i>`).join('')}</div>
       <div class="kind-legend">${kinds.map((k) => `<button class="kl" data-kind="${k.kind}" style="border:none;text-align:left">
-        <span class="kl-ic" style="background:${kindColor(k.kind)}">${icon(KIND_ICON[k.kind], 15)}</span>
+        <span class="kl-ic" style="--kc:${kindColor(k.kind)}">${icon(KIND_ICON[k.kind], 15)}</span>
         <span style="min-width:0"><div class="kl-n ellipsis">${esc(t('kinds.' + k.kind))} · ${fmtPct(k.bytes / total)}</div><div class="kl-v num">${fmtBytes(k.bytes)}</div></span></button>`).join('')}</div>
     </div>`;
   }
