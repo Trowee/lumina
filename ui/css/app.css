@@ -112,7 +112,7 @@ body.material-none .backdrop { background: var(--base-solid); }
 body:not(.focused) .traffic button { background: var(--fill); }
 .brand { display: flex; align-items: center; gap: 9px; margin-left: auto; margin-right: auto; }
 .wc-mac .brand { margin-left: 6px; }
-.brand-logo { width: 30px; height: 30px; margin: -2px; display: block; filter: drop-shadow(0 4px 8px rgba(40, 70, 200, .35)); }
+.brand-logo { width: 28px; height: 28px; margin: -1px; display: block; }
 .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -.02em; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
 .nav-label { font-size: 11px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; padding: 12px 10px 6px; }
@@ -476,7 +476,7 @@ body:not(.focused) .traffic button { background: var(--fill); }
 
 /* onboarding */
 .onboard { text-align: center; }
-.onboard .ob-logo { width: 104px; height: 104px; margin: 0 auto 12px; display: block; filter: drop-shadow(0 14px 28px rgba(40, 70, 200, .4)); }
+.onboard .ob-logo { width: 96px; height: 96px; margin: 0 auto 14px; display: block; }
 .ob-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 10px; text-align: left; }
 .ob-mode { border-radius: 18px; padding: 16px; border: 1.5px solid var(--stroke-2); background: var(--fill-3); transition: all .25s var(--spring); }
 .ob-mode.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
