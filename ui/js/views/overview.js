@@ -2,9 +2,9 @@ import { api } from '../api.js';
 import { store, scope, presetIds, junkBytesFor } from '../store.js';
 import { t, tn } from '../i18n.js';
 import { icon } from '../icons.js';
-import { esc, fmtBytes, bytesParts, fmtNum, fmtAgo, fmtPct, animateValue } from '../util.js';
+import { esc, fmtBytes, bytesParts, fmtNum, fmtAgo, fmtPct, animateValue, confirmDialog, toast } from '../util.js';
 import { ring, animateRings, setRing } from '../charts.js';
-import { nav, refreshJunk } from '../core.js';
+import { nav, refreshJunk, handleError } from '../core.js';
 
 function greeting() {
   const hr = new Date().getHours();
@@ -71,7 +71,8 @@ export function mount(root) {
         <div class="big-stat num" id="reclaim"><span id="reclaim-num">–</span><span class="unit" id="reclaim-unit"></span></div>
         <div class="muted" id="reclaim-sub" style="margin-top:2px">${esc(t('overview.reclaimHint'))}</div>
         <div class="sep"></div>
-        <div class="row"><span class="muted">${icon('trash', 16)}</span><span class="grow">${esc(t('overview.recycle'))}</span><b class="num" id="recycle-size">${fmtBytes(store.recycle?.bytes || 0)}</b></div>
+        <div class="row"><span class="muted">${icon('trash', 16)}</span><span class="grow">${esc(t('overview.recycle'))}</span><b class="num" id="recycle-size">${fmtBytes(store.recycle?.bytes || 0)}</b>
+          <button class="btn btn-secondary btn-sm" id="empty-bin">${esc(t('overview.emptyBin'))}</button></div>
       </div>
     </div>
 
@@ -87,6 +88,24 @@ export function mount(root) {
 
   root.querySelector('#smart-clean').addEventListener('click', () => nav.go('clean', { run: true }));
   root.querySelector('#analyze').addEventListener('click', () => nav.go('lens', { start: true }));
+
+  const binBtn = root.querySelector('#empty-bin');
+  function renderBin() {
+    const b = store.recycle?.bytes || 0;
+    root.querySelector('#recycle-size').textContent = fmtBytes(b);
+    binBtn.disabled = !b || store.running.action;
+    binBtn.title = b ? '' : t('overview.binEmpty');
+  }
+  binBtn.addEventListener('click', async () => {
+    const b = store.recycle?.bytes || 0;
+    if (!b) return toast(t('overview.binEmpty'), 'info');
+    if (!(await confirmDialog(t('confirm.emptyBin', { bytes: fmtBytes(b) }), t('confirm.permanentBody'), t('overview.emptyBin')))) return;
+    try {
+      store.running.action = true;
+      renderBin();
+      await api.action('empty_recycle_bin');
+    } catch (e) { store.running.action = false; renderBin(); handleError(e); }
+  });
 
   function renderAway() {
     const slot = root.querySelector('#away-slot');
@@ -185,11 +204,16 @@ export function mount(root) {
   renderTiles();
   renderDrives();
   renderActivity();
+  renderBin();
   loadHealth();
 
   sc.on('junk-done', () => { renderReclaim(); loadHealth(); });
   sc.on('clean-done', () => { refreshJunk(); });
-  sc.on('history', () => { renderTiles(); renderActivity(); root.querySelector('#recycle-size').textContent = fmtBytes(store.recycle?.bytes || 0); });
+  sc.on('history', () => { renderTiles(); renderActivity(); renderBin(); });
+  sc.on('action-done', async () => {
+    try { const r = await api.recycleInfo(); store.recycle = { bytes: r.bytes, items: r.items }; } catch {}
+    renderBin();
+  });
   sc.on('scan-done', loadHealth);
   sc.on('away', renderAway);
   return () => sc.dispose();

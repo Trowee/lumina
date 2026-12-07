@@ -1,6 +1,6 @@
 [package]
 name = "lumina"
-version = "1.0.2"
+version = "1.0.3"
 description = "Lumina - ultra-fast Windows storage cleaner"
 edition = "2021"
 default-run = "lumina"
