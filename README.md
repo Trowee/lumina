@@ -11,6 +11,10 @@ Rust · Tauri 2 · ~3 MB installer · No admin rights needed to install
 
 [Download the latest release](https://github.com/Trowee/lumina/releases/latest)
 
+<br>
+
+<img src="docs/media/tour.gif" width="860" alt="Lumina: Space Lens, Large files, Diagnosis and Automation" />
+
 </div>
 
 ---
@@ -28,6 +32,7 @@ Rust · Tauri 2 · ~3 MB installer · No admin rights needed to install
 **Cleaning**
 - 🧹 ~40 junk categories: user/Windows temp, browser caches, shader caches (NVIDIA, AMD, DirectX), crash dumps, Windows Update leftovers, Delivery Optimization, npm/pip/cargo/NuGet caches, logs and more.
 - 🎚 **Easy mode** with presets (Quick & Safe, Deep Clean, Gaming, Developer, Privacy, Maximum) and **Advanced mode** where every category, rule and thread count is configurable.
+- 🗑 Empty the Recycle Bin in one click from the Overview.
 - 🧩 Custom rules (path + pattern + minimum age), exclusions, dry run, Recycle Bin for personal files.
 - 🛡 Hard-coded protection: Lumina refuses to touch system files such as `pagefile.sys` and `hiberfil.sys`, and everything under `C:\Windows` except known-safe cache folders.
 
@@ -41,6 +46,22 @@ Rust · Tauri 2 · ~3 MB installer · No admin rights needed to install
 - 📜 Detailed logs and cleaning history, exportable.
 - 🌍 Serbian and English.
 - 🔄 **One-click auto-update** from GitHub releases. The update is signed and verified, and the app restarts by itself.
+
+## Screenshots
+
+| Overview | Space Lens |
+|:-:|:-:|
+| <img src="docs/media/overview.png" alt="Overview" /> | <img src="docs/media/lens.png" alt="Space Lens" /> |
+| **Large files** | **Diagnosis** |
+| <img src="docs/media/large.png" alt="Large files" /> | <img src="docs/media/insights.png" alt="Diagnosis" /> |
+| **Cleanup** | **Automation** |
+| <img src="docs/media/clean.png" alt="Cleanup presets" /> | <img src="docs/media/auto.png" alt="Automation" /> |
+
+**Smart Clean in action:**
+
+<div align="center"><img src="docs/media/clean.gif" width="760" alt="Smart Clean" /></div>
+
+<sub>Screenshots use the built-in demo data. In the real app the window is translucent (Acrylic or Mica), so your desktop shows through the glass.</sub>
 
 ## Install
 
